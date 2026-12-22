@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 CreuBlanca
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <record id="mgmtsystem_evaluation_form_view" model="ir.ui.view">
+        <field name="name">
+            mgmtsystem.evaluation.form (in cb_mgmtsystem_evaluation_cancel)
+        </field>
+        <field name="model">mgmtsystem.evaluation</field>
+        <field
+            name="inherit_id"
+            ref="mgmtsystem_evaluation.mgmtsystem_evaluation_form_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='cancel']" position="attributes">
+                <attribute name="states" />
+                <attribute name="attrs">
+                    {'invisible': ['|', ('state', 'not in', ['draft', 'progress', 'done']), ('is_user', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//button[@name='back_to_draft']" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': ['|', ('state', '=', 'draft'), ('is_user', '=', True)]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mgmtsystem_evaluation_tree_view" model="ir.ui.view">
+        <field name="name">
+            mgmtsystem.evaluation.tree (in cb_mgmtsystem_evaluation_cancel)
+        </field>
+        <field name="model">mgmtsystem.evaluation</field>
+        <field
+            name="inherit_id"
+            ref="mgmtsystem_evaluation.mgmtsystem_evaluation_tree_view"
+        />
+        <field name="arch" type="xml">
+            <field name="res_id" position="before">
+                <field name="resource" />
+            </field>
+        </field>
+    </record>
+
+</odoo>
